@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795891052670,
+      "tag": "0000_clearair_user_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795891747171,
+      "tag": "0001_restrict_community_shared_reads",
+      "breakpoints": true
+    }
+  ]
+}

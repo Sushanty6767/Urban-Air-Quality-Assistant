@@ -1,0 +1,16 @@
+CREATE TABLE public.air_preferences (user_id uuid PRIMARY KEY, city text NOT NULL DEFAULT 'New Delhi', occupation text NOT NULL DEFAULT 'Office worker', alerts jsonb NOT NULL DEFAULT '{"aqi":true,"pm25":true,"weather":true,"routine":true}');
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.air_preferences TO authenticated; GRANT ALL ON public.air_preferences TO service_role;
+ALTER TABLE public.air_preferences ENABLE ROW LEVEL SECURITY;
+CREATE POLICY own_preferences ON public.air_preferences FOR ALL TO authenticated USING (auth.uid()=user_id) WITH CHECK (auth.uid()=user_id);
+CREATE TABLE public.air_routines (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, content text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.air_routines TO authenticated; GRANT ALL ON public.air_routines TO service_role;
+ALTER TABLE public.air_routines ENABLE ROW LEVEL SECURITY; CREATE POLICY own_routines ON public.air_routines FOR ALL TO authenticated USING(auth.uid()=user_id) WITH CHECK(auth.uid()=user_id);
+CREATE TABLE public.air_household (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, category text NOT NULL);
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.air_household TO authenticated; GRANT ALL ON public.air_household TO service_role;
+ALTER TABLE public.air_household ENABLE ROW LEVEL SECURITY; CREATE POLICY own_household ON public.air_household FOR ALL TO authenticated USING(auth.uid()=user_id) WITH CHECK(auth.uid()=user_id);
+CREATE TABLE public.air_actions (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, action text NOT NULL, co2_kg numeric NOT NULL DEFAULT 0, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.air_actions TO authenticated; GRANT ALL ON public.air_actions TO service_role;
+ALTER TABLE public.air_actions ENABLE ROW LEVEL SECURITY; CREATE POLICY own_actions ON public.air_actions FOR ALL TO authenticated USING(auth.uid()=user_id) WITH CHECK(auth.uid()=user_id);
+CREATE TABLE public.air_community (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, action text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.air_community TO anon; GRANT SELECT,INSERT,DELETE ON public.air_community TO authenticated; GRANT ALL ON public.air_community TO service_role;
+ALTER TABLE public.air_community ENABLE ROW LEVEL SECURITY; CREATE POLICY public_actions ON public.air_community FOR SELECT TO anon,authenticated USING(true); CREATE POLICY share_own ON public.air_community FOR INSERT TO authenticated WITH CHECK(auth.uid()=user_id); CREATE POLICY delete_own ON public.air_community FOR DELETE TO authenticated USING(auth.uid()=user_id);
