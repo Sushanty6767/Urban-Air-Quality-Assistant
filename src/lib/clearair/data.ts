@@ -27,7 +27,10 @@ export function severity(aqi: number) {
     ] ?? "Severe"
   );
 }
-export function particulateIndex(value: number, pollutant: "pm25" | "pm10") {
+export function particulateIndex(value: number | null | undefined, pollutant: "pm25" | "pm10") {
+  if (value == null) throw new TypeError("Pollutant concentration is required.");
+  if (!Number.isFinite(value) || value < 0)
+    throw new RangeError("Pollutant concentration must be a finite non-negative number.");
   const bounds =
     pollutant === "pm25" ? [0, 30, 60, 90, 120, 250, 500] : [0, 50, 100, 250, 350, 430, 600];
   const indices = [0, 50, 100, 200, 300, 400, 500];
@@ -46,6 +49,16 @@ export function particulateIndex(value: number, pollutant: "pm25" | "pm10") {
       return Math.round(lo + ((Math.max(0, value) - lower) / (upper - lower)) * (hi - lo));
   }
   return 500;
+}
+export function assistantContext(air: AirData, occupation: string) {
+  return {
+    city: air.city,
+    aqi: air.aqi,
+    pm25: air.pm25,
+    pm10: air.pm10,
+    source: air.source,
+    occupation,
+  };
 }
 export function demoAir(city = "New Delhi"): AirData {
   const base = city.toLowerCase().includes("mumbai")

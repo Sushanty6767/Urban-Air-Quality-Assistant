@@ -46,7 +46,7 @@ export function OccupationSelect() {
   const { occupation, setOccupation } = useAir();
   return (
     <Select value={occupation} onValueChange={setOccupation}>
-      <SelectTrigger className="w-full">
+      <SelectTrigger className="w-full" aria-label="Your lifestyle">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

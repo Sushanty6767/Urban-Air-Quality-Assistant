@@ -8,6 +8,8 @@ const input = z.object({
   context: z.object({
     city: z.string().max(100),
     aqi: z.number().min(0).max(500),
+    pm25: z.number().finite().min(0),
+    pm10: z.number().finite().min(0),
     source: z.string().max(250),
     occupation: z.string().max(100),
   }),

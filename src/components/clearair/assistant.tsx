@@ -23,6 +23,7 @@ import {
 } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { useAir } from "@/lib/clearair/context";
+import { assistantContext } from "@/lib/clearair/data";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeading } from "./shell";
 import { toast } from "sonner";
@@ -188,7 +189,7 @@ function ChatWindow({ threadId }: { threadId: string }) {
               .map((p) => p.text)
               .join("\n"),
           })),
-          context: { city: air.city, aqi: air.aqi, source: air.source, occupation },
+          context: assistantContext(air, occupation),
         }),
         signal: abort.signal,
       });
